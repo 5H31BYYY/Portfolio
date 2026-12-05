@@ -12,6 +12,13 @@ type Project = {
   type: ProjectType
   description: string
   goal: string
+  outcome: string
+  caseStudy?: {
+    challenge: string
+    approach: string
+    responsibleUse: string
+  }
+  imageNote?: string
   highlights: string[]
   tags: string[]
   metric: string
@@ -37,7 +44,7 @@ type TechGroup = {
 
 const CONTACT_EMAIL = "sovannvatanakphaut168@gmail.com"
 const CV_URL =
-  "https://drive.google.com/file/d/15rIf5RXwYtdLdT_3-efD-hItBKYxK_2Y/view?usp=drive_link"
+  "https://drive.google.com/uc?export=download&id=15rIf5RXwYtdLdT_3-efD-hItBKYxK_2Y"
 
 const NAV_ITEMS = [
   { id: "work", href: "#work", label: "Work" },
@@ -118,22 +125,23 @@ const Close = ({ className = "" }: IconProps) => (
   </svg>
 )
 
-const Copy = ({ className = "" }: IconProps) => (
+const Mail = ({ className = "" }: IconProps) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <rect
-      x="8"
-      y="8"
-      width="11"
-      height="11"
-      rx="2"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    />
-    <path
-      d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    />
+    <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.7" />
+    <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+const Telegram = ({ className = "" }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="m23.91 3.49-3.61 17.05c-.27 1.2-.98 1.5-1.98.93l-5.48-4.04-2.65 2.55c-.29.29-.54.54-1.1.54l.39-5.58L19.64 6.7c.43-.39-.09-.61-.67-.22L6.5 14.4 1.08 12.7c-1.18-.37-1.2-1.18.25-1.75L21.8 3.05c.97-.36 1.82.23 1.51 1.44Z" />
+  </svg>
+)
+
+const Document = ({ className = "" }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+    <path d="M14 3v6h5M9 14h6M9 17h6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
 
@@ -178,8 +186,10 @@ const projects: Project[] = [
     title: "Power BI Dashboard",
     type: "Analytics",
     description:
-      "A sales analytics dashboard with interactive slicers, donut charts, category comparisons, and time-series trend analysis.",
+      "An interactive Power BI dashboard for exploring sales performance by category and over time, using slicers, comparison charts, and trends.",
     goal: "Explore sales performance across categories and over time.",
+    outcome:
+      "One filterable view for comparing category performance and tracking sales trends over time.",
     highlights: [
       "Use interactive slicers to focus the dashboard on specific segments.",
       "Compare category performance in the donut and breakdown charts.",
@@ -198,8 +208,10 @@ const projects: Project[] = [
     title: "Excel Dashboard",
     type: "Analytics",
     description:
-      "An interactive sales dashboard with dynamic KPI cards, monthly trends, category breakdowns, rep performance, and a geographic profit map.",
+      "An Excel sales dashboard that brings KPI cards, monthly trends, category breakdowns, sales-representative performance, and a geographic profit map together.",
     goal: "Review sales performance by month, category, sales representative, and location.",
+    outcome:
+      "A filterable overview of sales and profit by month, category, sales representative, and location.",
     highlights: [
       "Start with dynamic KPI cards for an instant overview of sales performance.",
       "Filter by month, category, or sales representative with linked slicers.",
@@ -218,8 +230,10 @@ const projects: Project[] = [
     title: "Diabetes Risk Predictor",
     type: "Machine Learning",
     description:
-      "An interactive R Shiny app that predicts diabetes risk from patient health metrics using a random forest model with a tuned clinical threshold.",
+      "An R Shiny app that estimates diabetes risk from patient health metrics with a random forest model and a tuned decision threshold.",
     goal: "Estimate diabetes risk from patient health metrics in an interactive web app.",
+    outcome:
+      "An interactive risk estimate that responds to entered health metrics and applies a tuned decision threshold.",
     highlights: [
       "Enter patient health metrics to generate an estimated diabetes risk score.",
       "Built on a random forest model with a tuned clinical decision threshold.",
@@ -230,7 +244,17 @@ const projects: Project[] = [
     metricLabel: "tuned risk model",
     color: "#ff8f70",
     image: "/projects/r.png",
-    imageAlt: "Diabetes Risk Predictor R Shiny web app screenshot",
+    imageAlt: "Concept illustration of an interactive diabetes risk predictor",
+    imageNote:
+      "Concept illustration. The 75% value shown is not a measured model result.",
+    caseStudy: {
+      challenge:
+        "Make a risk estimate from health metrics accessible through a simple interactive experience.",
+      approach:
+        "Built an R Shiny interface around a random forest model. Users enter health metrics, and a tuned decision threshold is used to classify the model output.",
+      responsibleUse:
+        "This is an educational portfolio project, not a diagnostic tool or a substitute for professional medical advice.",
+    },
     url: "https://psvatanak.shinyapps.io/Diabetes_Risk_Predictor/",
   },
   {
@@ -238,8 +262,10 @@ const projects: Project[] = [
     title: "Zomato Delivery Time Predictor",
     type: "Machine Learning",
     description:
-      "A Streamlit app that estimates food delivery time from route distance, traffic, weather, courier, and order details using a tuned machine learning model.",
+      "A Streamlit app that estimates food delivery time from route distance, traffic, weather, courier, and order details.",
     goal: "Estimate how long a food order may take to arrive based on delivery conditions.",
+    outcome:
+      "Side-by-side delivery-time estimates make it possible to compare how different order and traffic conditions affect an ETA.",
     highlights: [
       "Set route distance, traffic, weather, courier, and order details for an instant ETA.",
       "Inspect how individual delivery factors shift the predicted delivery time.",
@@ -353,10 +379,26 @@ export default function App() {
   const copyTimeoutRef = useRef<number | null>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
+    const updateHeaderState = () => {
+      setScrolled(window.scrollY > 24)
+
+      const sectionIds = [...NAV_ITEMS.map((item) => item.id), "contact"]
+      const active = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((section): section is HTMLElement => section !== null)
+        .filter((section) => section.getBoundingClientRect().top <= 150)
+        .at(-1)
+
+      setActiveSection(active?.id ?? "")
+    }
+
+    updateHeaderState()
+    window.addEventListener("scroll", updateHeaderState, { passive: true })
+    window.addEventListener("resize", updateHeaderState)
+    return () => {
+      window.removeEventListener("scroll", updateHeaderState)
+      window.removeEventListener("resize", updateHeaderState)
+    }
   }, [])
 
   useEffect(() => {
@@ -420,28 +462,8 @@ export default function App() {
 
     revealNodes.forEach((node) => revealObserver.observe(node))
 
-    const sectionIds = NAV_ITEMS.map((item) => item.id)
-    const sectionNodes = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
-
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id)
-        }
-      },
-      { threshold: [0.2, 0.45], rootMargin: "-20% 0px -45% 0px" },
-    )
-
-    sectionNodes.forEach((section) => sectionObserver.observe(section))
-
     return () => {
       revealObserver.disconnect()
-      sectionObserver.disconnect()
     }
   }, [filter])
 
@@ -501,6 +523,8 @@ export default function App() {
               key={item.href}
               href={item.href}
               className={activeSection === item.id ? "is-active" : undefined}
+              aria-current={activeSection === item.id ? "location" : undefined}
+              onClick={() => setActiveSection(item.id)}
             >
               {item.label}
             </a>
@@ -519,7 +543,11 @@ export default function App() {
           >
             {theme === "light" ? <Moon /> : <Sun />}
           </button>
-          <a className="nav-cta" href="#contact">
+          <a
+            className={`nav-cta${activeSection === "contact" ? " is-active" : ""}`}
+            href="#contact"
+            onClick={() => setActiveSection("contact")}
+          >
             Let’s talk <ArrowUpRight />
           </a>
         </div>
@@ -541,7 +569,12 @@ export default function App() {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMenuOpen(false)}
+                className={activeSection === item.id ? "is-active" : undefined}
+                aria-current={activeSection === item.id ? "location" : undefined}
+                onClick={() => {
+                  setActiveSection(item.id)
+                  setMenuOpen(false)
+                }}
               >
                 {item.label}
               </a>
@@ -572,14 +605,6 @@ export default function App() {
               <div className="hero-actions">
                 <a className="button button-dark" href="#work">
                   Explore my work <ArrowUpRight />
-                </a>
-                <a
-                  className="text-link"
-                  href={CV_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View CV <span aria-hidden="true">↗</span>
                 </a>
                 <a className="text-link" href="#about">
                   More about me <span aria-hidden="true">↓</span>
@@ -710,7 +735,7 @@ export default function App() {
                     type="button"
                     className="shot-button"
                     onClick={() => setSelectedProject(project)}
-                    aria-label={`Preview ${project.title} screenshot and walkthrough`}
+                    aria-label={`Preview ${project.title} image and ${project.caseStudy ? "case study" : "walkthrough"}`}
                   >
                     <div className="shot-chrome" aria-hidden="true">
                       <div className="shot-dots">
@@ -730,6 +755,11 @@ export default function App() {
                       />
                     </div>
                   </button>
+                  {project.imageNote && (
+                    <span className="project-visual-note">
+                      Illustrative image — shown percentage is not model output.
+                    </span>
+                  )}
                 </div>
                 <div className="project-content">
                   <div>
@@ -742,7 +772,7 @@ export default function App() {
                       className="project-details-btn"
                       onClick={() => setSelectedProject(project)}
                     >
-                      Walkthrough
+                      {project.caseStudy ? "Case study" : "Walkthrough"}
                     </button>
                     <a
                       className="project-ext-link"
@@ -901,31 +931,39 @@ export default function App() {
               >
                 Start a conversation <ArrowUpRight />
               </a>
+            </div>
+            <nav className="contact-methods" aria-label="Contact and profile links">
               <button
                 type="button"
-                className="copy-button"
+                className="contact-method"
                 onClick={copyEmail}
                 aria-live="polite"
               >
-                <Copy /> {copied ? "Copied!" : "Copy email"}
+                <Mail /> {copied ? "Email copied!" : "Email"}
               </button>
               <a
-                className="contact-inline-link"
+                className="contact-method"
                 href="https://t.me/SH3LBYYYY"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Telegram ↗
+                <Telegram /> Telegram
               </a>
               <a
-                className="contact-inline-link"
+                className="contact-method contact-method-cv"
                 href={CV_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View CV ↗
+                <Document /> Download CV
               </a>
-            </div>
+              <a className="contact-method" href="https://github.com/5H31BYYY/" target="_blank" rel="noopener noreferrer">
+                <Github /> GitHub
+              </a>
+              <a className="contact-method" href="https://www.linkedin.com/in/sovannvatanak-p-aa9743400" target="_blank" rel="noopener noreferrer">
+                <Linkedin /> LinkedIn
+              </a>
+            </nav>
           </div>
           <div className="contact-badge" aria-hidden="true">
             <span>AVAILABLE FOR WORK</span>
@@ -938,32 +976,10 @@ export default function App() {
         <a className="logo footer-logo" href="#top">
           PSV<span>.</span>
         </a>
-        <p>Exploring AI, analytics, and literature.</p>
+        <div className="footer-note">
+          <p>Exploring AI, analytics, and literature.</p>
+        </div>
         <div className="footer-links">
-          <a
-            href="https://github.com/5H31BYYY/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <Github />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/sovannvatanak-p-aa9743400"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <Linkedin />
-          </a>
-          <a
-            href={CV_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cv-link"
-          >
-            CV ↗
-          </a>
           <a href="#top" className="back-top">
             Back to top ↑
           </a>
@@ -1002,19 +1018,28 @@ export default function App() {
                 src={selectedProject.image}
                 alt={selectedProject.imageAlt}
               />
+              {selectedProject.imageNote && (
+                <p className="project-modal-image-note">
+                  {selectedProject.imageNote}
+                </p>
+              )}
             </div>
             <div className="project-modal-body">
               <h3 id="project-modal-title">{selectedProject.title}</h3>
               <p className="project-modal-desc">
                 {selectedProject.description}
               </p>
+              <div className="project-modal-outcome">
+                <small>WHAT IT DELIVERS</small>
+                <p>{selectedProject.outcome}</p>
+              </div>
               <div className="project-modal-meta">
                 <div>
                   <small>GOAL</small>
                   <p>{selectedProject.goal}</p>
                 </div>
                 <div>
-                  <small>WALKTHROUGH</small>
+                  <small>HOW TO EXPLORE</small>
                   <ol>
                     {selectedProject.highlights.map((step) => (
                       <li key={step}>{step}</li>
@@ -1022,6 +1047,22 @@ export default function App() {
                   </ol>
                 </div>
               </div>
+              {selectedProject.caseStudy && (
+                <div className="project-case-study">
+                  <div>
+                    <small>CHALLENGE</small>
+                    <p>{selectedProject.caseStudy.challenge}</p>
+                  </div>
+                  <div>
+                    <small>APPROACH</small>
+                    <p>{selectedProject.caseStudy.approach}</p>
+                  </div>
+                  <div className="project-case-study-note">
+                    <small>RESPONSIBLE USE</small>
+                    <p>{selectedProject.caseStudy.responsibleUse}</p>
+                  </div>
+                </div>
+              )}
               <div className="project-modal-footer">
                 <div className="project-modal-tags">
                   {selectedProject.tags.map((tag) => (
