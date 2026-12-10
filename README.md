@@ -1,90 +1,90 @@
 # PHAUT Sovannvatanak — Portfolio
 
-Personal portfolio for PHAUT Sovannvatanak, an Artificial Intelligence and English Literature student based in Phnom Penh, Cambodia.
+Personal portfolio for **PHAUT Sovannvatanak**, an Artificial Intelligence (AUPP) and English Literature (IFL, RUPP) student based in Phnom Penh, Cambodia.
 
-## Tech stack
+## Highlights
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS 4
-- Local SVG technology icons
+- **01 / About Me & Tech Stack:** Background, portrait, and grouped technology stack (**Languages**, **Libraries**, **Platforms**, **Tools & Deploy**) with local SVG icons.
+- **02A / Personal Projects:** Filterable showcase (**All**, **Analytics**, **Machine Learning**) with real screenshots, interactive walkthrough/case-study modals, and live links:
+  - Power BI Dashboard
+  - Excel Dashboard
+  - Diabetes Risk Predictor (R Shiny)
+  - Zomato Delivery Time Predictor (Python, Scikit-learn, Streamlit)
+- **02B / Collaboration Projects:** Filterable university team projects with contributor credits:
+  - What Drives Life Expectancy? (WHO regression analysis & case study)
+  - AUPP Academic Connect (Python, Tkinter, SQLite)
+  - CineBot (Java CLI booking assistant)
+- **03 / Learning Journey & Certifications:** Academic timeline plus **03B / Certifications** showcasing verified Coursera credentials (**Google AI Professional Certificate**, **IBM Databases and SQL for Data Science with Python**, and **Google Crash Course on Python**) with clickable full-size certificate previews and direct verification links.
+- **04 / Get in Touch:** Internship availability, one-click email copy, Telegram, WhatsApp, GitHub, LinkedIn, and direct CV download.
+- **UI & Performance:** Light/dark theme toggle, active navigation tracking, keyboard-accessible modals, responsive mobile layout, and optimized WebP media assets.
 
-## Run locally
+## Tech Stack
 
-Requirements:
+- **React 19** + **TypeScript**
+- **Vite 8**
+- **Tailwind CSS 4** (`@tailwindcss/vite`)
+- **Optimized WebP images** & local **SVG** tech icons
 
-- Node.js 22
-- pnpm 10
+## Project Structure
+
+```text
+src/
+  App.tsx                        Main page layout, navigation, and section wiring
+  main.tsx                       React entry point
+  index.css                      Global styles, light/dark themes, animations, and responsive rules
+  data/
+    portfolio.tsx                Projects, collaborations, certifications, experience, tech stack, and links
+  components/
+    Icons.tsx                    Inline SVG icons
+    ProjectCard.tsx              Reusable card for personal and collaboration projects
+    ProjectModal.tsx             Accessible walkthrough / case-study preview modal
+    CertificateModal.tsx         Accessible full-size certificate preview modal
+public/
+  hero-photo.webp                Personal portrait (About Me section)
+  og-image.png                   Social sharing preview image
+  favicon.png                    Browser icon
+  projects/                      Optimized WebP project screenshots
+  certificates/                  Optimized WebP Coursera certificate thumbnails
+  tech-icons/                    Local SVG technology icons
+index.html                       Document shell, SEO, Open Graph, and Google verification metadata
+vite.config.ts                   Vite configuration
+vercel.json                      Vercel deployment configuration
+```
+
+## Run Locally
+
+Requirements: Node.js 22+ and pnpm 10+ (or npm).
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open the local URL shown in the terminal.
+Open the local URL shown in the terminal (default `http://localhost:8443/`).
 
-## Production build
+## Production Build
 
 ```bash
 pnpm build
 ```
 
-The deployable site is generated in `dist/`.
+The production bundle is generated in `dist/`.
 
-## Push to GitHub
+## Updating Content
 
-Create an empty GitHub repository, then run these commands from the project folder:
+All portfolio data—projects, collaborations, certifications, experience, tech stack, and contact/CV links—lives in `src/data/portfolio.tsx`.
 
-```bash
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git branch -M main
-git push -u origin main
-```
-
-Replace `YOUR_USERNAME` and `YOUR_REPOSITORY` with your GitHub details. Do not commit `node_modules/` or `dist/`; both are already excluded by `.gitignore`.
+- Add project screenshots to `public/projects/` (WebP recommended).
+- Add certificate thumbnails to `public/certificates/` (WebP recommended).
+- Replace the portrait at `public/hero-photo.webp` (4:5 vertical portrait works best).
 
 ## Deploy to Vercel
 
-1. Sign in to Vercel.
-2. Select **Add New → Project**.
-3. Import the GitHub repository.
-4. Vercel will detect the included Vite configuration.
-5. Select **Deploy**.
-
 The included `vercel.json` configures:
 
-- Install command: `pnpm install --frozen-lockfile`
-- Build command: `pnpm build`
-- Output directory: `dist`
+- **Framework:** Vite
+- **Install command:** `pnpm install --frozen-lockfile`
+- **Build command:** `pnpm build`
+- **Output directory:** `dist`
 
-No environment variables are required.
-
-## Main files
-
-```text
-src/App.tsx             Portfolio content and interactions
-src/index.css           Global styles, themes, and responsive layouts
-src/main.tsx            React entry point
-public/tech-icons/      Local technology SVG icons
-public/profile-photo.jpg Optional personal portrait
-public/favicon.png      Browser icon
-package.json            Dependencies and scripts
-pnpm-lock.yaml          Reproducible dependency versions
-vite.config.ts          Vite build configuration
-vercel.json             Vercel deployment configuration
-```
-
-## Personal links
-
-The project currently includes links to the portfolio owner's email, Telegram, GitHub, LinkedIn, CV, Power BI dashboard, Excel dashboard, and diabetes risk predictor. Update these URLs in `src/App.tsx` if they change.
-
-## Add your portrait
-
-Place your photo at:
-
-```text
-public/profile-photo.jpg
-```
-
-Use a vertical portrait if possible. A 4:5 image around `1200 × 1500` pixels works well. The portfolio shows a designed `PSV` fallback until the photo is added.
+Pushing to `main` on [github.com/5H31BYYY/Portfolio](https://github.com/5H31BYYY/Portfolio) triggers automatic redeployment on Vercel.
