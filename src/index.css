@@ -340,6 +340,8 @@ h1 em, h2 em { color: #7657ef; font-family: Georgia, serif; font-weight: 400; le
 .timeline-index, .timeline-row small { color: var(--muted); font-family: 'DM Mono'; font-size: 10px; font-weight: 500; }
 .timeline-row h3 { font-family: 'Syne'; font-size: 23px; letter-spacing: -.03em; line-height: 1.2; margin: 10px 0 5px; }
 .timeline-row strong { font-size: 13px; }
+.timeline-institution { align-items: center; display: flex; gap: 10px; margin-top: 10px; min-height: 44px; }
+.timeline-institution img { background: #fff; border: 1px solid rgba(23,23,24,.1); border-radius: 6px; height: 44px; object-fit: contain; padding: 3px; width: 44px; }
 .timeline-row p { color: var(--muted); font-size: 14px; line-height: 1.7; padding-top: 18px; }
 .certifications { margin-top: 100px; }
 .certifications-heading { margin-top: 0; }
@@ -454,8 +456,10 @@ footer { align-items: center; background: #171718; color: white; display: grid; 
 .footer-links a:not(.back-top) { color: #aaa; transition: color .2s, transform .2s; }
 .footer-links svg { height: 17px; width: 17px; }
 .footer-links a:hover { color: var(--lime); transform: translateY(-3px); }
-.back-top { color: #aaa; font-size: 11px; margin-left: 15px; transition: color .2s, transform .2s; }
-.back-top:hover { color: var(--lime); transform: translateY(-2px); }
+.back-top { align-items: center; background: var(--lime); border: 1px solid var(--lime); border-radius: 999px; color: #171718; display: inline-flex; font-size: 12px; font-weight: 700; gap: 12px; margin-left: 8px; padding: 12px 16px; transition: background .2s, box-shadow .2s, transform .2s; }
+.back-top:hover { background: #d8ff75; box-shadow: 0 6px 20px rgba(201, 255, 69, .2); color: #171718; transform: translateY(-3px); }
+.footer-links a.back-top:hover { color: #171718; }
+.back-top-arrow { align-items: center; border: 1px solid rgba(23, 23, 24, .35); border-radius: 50%; display: inline-flex; font-size: 15px; height: 22px; justify-content: center; line-height: 1; width: 22px; }
 footer a:focus-visible, footer button:focus-visible { border-radius: 2px; outline: 2px solid var(--lime); outline-offset: 5px; }
 footer > small { bottom: 20px; color: #777; font-family: 'DM Mono'; font-size: 9px; left: max(5vw, 24px); letter-spacing: .08em; position: absolute; }
 

@@ -581,7 +581,10 @@ export default function App() {
                   <div>
                     <small>{job.period}</small>
                     <h3>{job.role}</h3>
-                    <strong>{job.company}</strong>
+                    <div className="timeline-institution">
+                      {job.logo && <img src={job.logo} alt="" loading="lazy" />}
+                      <strong>{job.company}</strong>
+                    </div>
                   </div>
                   <p>{job.note}</p>
                 </article>
@@ -748,7 +751,8 @@ export default function App() {
         </div>
         <div className="footer-links">
           <a href="#top" className="back-top">
-            Back to top ↑
+            <span>Back to top</span>
+            <span className="back-top-arrow" aria-hidden="true">↑</span>
           </a>
         </div>
         <small>© {currentYear} PHAUT SOVANNVATANAK</small>

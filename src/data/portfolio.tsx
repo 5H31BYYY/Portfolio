@@ -52,6 +52,7 @@ export type ExperienceItem = {
   role: string
   company: string
   note: string
+  logo?: string
 }
 
 export type Certification = {
@@ -342,6 +343,64 @@ export const collaborations: Project[] = [
     imageAlt: "CineBot terminal cinema ticket chatbot preview",
     askHref: "#contact",
   },
+  {
+    id: "C4",
+    cardNumber: "04",
+    eyebrow: "Computer Science Survey · Team project",
+    title: "Inventory Management System",
+    type: "Software Development",
+    cardDescription:
+      "A Python console app for adding products, updating stock, searching inventory, and flagging items that need restocking.",
+    description:
+      "A team-built inventory tool for small shops and store staff. It keeps product names, quantities, and prices in one place, with a low-stock alert for items at or below 10 units.",
+    goal:
+      "Make everyday stock tracking clearer and reduce missed restocks and quantity-entry mistakes.",
+    outcome:
+      "Four inventory workflows—add products, update quantities, search by name, and flag low stock—with input checks that block invalid values and overselling.",
+    roleSection: {
+      label: "MY CONTRIBUTION",
+      text: "Updated quantities through restocking, sales, or exact counts, with validation to prevent negative stock and overselling.",
+    },
+    contributors: [
+      { name: "HOK Meng", role: "Add products and validate new entries" },
+      {
+        name: "PHAUT Sovannvatanak",
+        role: "Update quantities and prevent overselling",
+      },
+      { name: "KHOV Seangngy", role: "Search by partial product name" },
+      {
+        name: "HENG Sovathanak",
+        role: "Flag low stock and build the main menu loop",
+      },
+      {
+        name: "SRENG Sereivadna",
+        role: "Prepare the demo video, slides, and README",
+      },
+    ],
+    caseStudy: {
+      challenge:
+        "Paper stock records can lead to incorrect counts and missed low-stock items for small shops.",
+      approach:
+        "Built a menu-driven Python program with product IDs, quantity and price validation, partial case-insensitive search, low-stock alerts, and three stock update actions: restock, sell, and set an exact quantity.",
+      responsibleUse:
+        "This is a course prototype. Inventory changes are held in memory while the program runs and are not saved between sessions, so it is not a persistent store-management system.",
+    },
+    highlights: [
+      "Add products with generated IDs and checks for blank names, invalid numbers, and negative values.",
+      "Restock items, record sales, or set a quantity directly; sales above available stock are blocked.",
+      "Search product names with partial, case-insensitive matches.",
+      "List products at or below the 10-unit low-stock threshold.",
+    ],
+    tags: ["Python", "Console App", "Inventory Management", "Input Validation"],
+    cardTags: ["Python", "Inventory Management", "Input Validation"],
+    metric: "4",
+    metricLabel: "inventory workflows",
+    color: "#f6c177",
+    image: "/projects/cs_survey.webp",
+    imageAlt:
+      "Illustrated inventory management project cover with a stock table and low-stock alert",
+    askHref: "#contact",
+  },
 ]
 
 export const experience: ExperienceItem[] = [
@@ -349,12 +408,14 @@ export const experience: ExperienceItem[] = [
     period: "CURRENT",
     role: "B.S. Artificial Intelligence",
     company: "AUPP",
+    logo: "/universities/aupp.png",
     note: "Studying intelligent systems, data analysis, machine learning, and deep learning.",
   },
   {
     period: "CURRENT",
     role: "B.A. English Literature",
     company: "IFL, RUPP",
+    logo: "/universities/ifl.png",
     note: "Exploring literature, language, and communication alongside technical study.",
   },
   {

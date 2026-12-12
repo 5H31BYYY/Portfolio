@@ -14,7 +14,8 @@ Personal portfolio for **PHAUT Sovannvatanak**, an Artificial Intelligence (AUPP
   - What Drives Life Expectancy? (WHO regression analysis & case study)
   - AUPP Academic Connect (Python, Tkinter, SQLite)
   - CineBot (Java CLI booking assistant)
-- **03 / Learning Journey & Certifications:** Academic timeline plus **03B / Certifications** showcasing verified Coursera credentials (**Google AI Professional Certificate**, **IBM Databases and SQL for Data Science with Python**, and **Google Crash Course on Python**) with clickable full-size certificate previews and direct verification links.
+  - Inventory Management System (Python CLI stock tracker & case study)
+- **03 / Learning Journey & Certifications:** Academic timeline with university logos (AUPP & IFL, RUPP) plus **03B / Certifications** showcasing verified Coursera credentials (**Google AI Professional Certificate**, **IBM Databases and SQL for Data Science with Python**, and **Google Crash Course on Python**) with clickable full-size certificate previews and direct verification links.
 - **04 / Get in Touch:** Internship availability, one-click email copy, Telegram, WhatsApp, GitHub, LinkedIn, and direct CV download.
 - **UI & Performance:** Light/dark theme toggle, active navigation tracking, keyboard-accessible modals, responsive mobile layout, and optimized WebP media assets.
 
@@ -45,6 +46,7 @@ public/
   favicon.png                    Browser icon
   projects/                      Optimized WebP project screenshots
   certificates/                  Optimized WebP Coursera certificate thumbnails
+  universities/                  University logos for Learning Journey (AUPP, IFL)
   tech-icons/                    Local SVG technology icons
 index.html                       Document shell, SEO, Open Graph, and Google verification metadata
 vite.config.ts                   Vite configuration
